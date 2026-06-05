@@ -30,17 +30,42 @@ The following Oh My Zsh plugins are installed. Click on any plugin name to view 
 | [`web-search`](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/web-search)               | Adds aliases for searching the web from terminal                                            |
 | [`yarn`](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/yarn)                           | Adds completion and aliases for Yarn                                                        |
 | [`you-should-use`](https://github.com/MichaelAquilina/zsh-you-should-use)                       | Reminds you of existing aliases                                                             |
-| [`z`](https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/z)                                 | Jump to frequently used directories                                                         |
 | [`zsh-autosuggestions`](https://github.com/zsh-users/zsh-autosuggestions)                       | Fish-like autosuggestions                                                                   |
 | [`zsh-bat`](https://github.com/fdellwing/zsh-bat)                                               | Syntax highlighting using bat                                                               |
 | [`zsh-syntax-highlighting`](https://github.com/zsh-users/zsh-syntax-highlighting)               | Fish-like syntax highlighting                                                               |
 
+## Modern CLI Tools
+
+A set of modern command-line tools are installed via Homebrew and wired into `.zshrc`:
+
+| Tool                                                | Replaces       | Key usage                                                          |
+| --------------------------------------------------- | -------------- | ----------------------------------------------------------------- |
+| [`eza`](https://github.com/eza-community/eza)       | `ls`           | `ll` (long+git), `la` (all), `lla`, `lt` (tree), `lta` (tree+all+git) |
+| [`zoxide`](https://github.com/ajeetdsouza/zoxide)   | `cd` / `z`     | `z <dir>` jump by frecency, `zi` interactive picker               |
+| [`fzf`](https://github.com/junegunn/fzf)            | —              | `Ctrl-T` insert file, `Alt-C` cd into dir, `**<Tab>` completion   |
+| [`atuin`](https://github.com/atuinsh/atuin)         | shell history  | `Ctrl-R` searchable history; `Ctrl-S` cycles scope (global/dir/…) |
+| [`git-delta`](https://github.com/dandavison/delta)  | git pager      | automatic on `git diff` / `show` / `log -p`; `n`/`N` navigate     |
+| [`thefuck`](https://github.com/nvbn/thefuck)        | —              | `fuck` (or `fk`) corrects the previous mistyped command           |
+| [`navi`](https://github.com/denisidoro/navi)        | —              | `Ctrl-G` interactive cheatsheet; insert commands into the prompt  |
+
+> **Note:** `fzf` owns `Ctrl-T`/`Alt-C`; `atuin` owns `Ctrl-R`. `git-delta` is configured in `~/.gitconfig` (gruvbox-dark theme). `navi` cheats live in `.config/navi/cheats/` (version-controlled via `NAVI_PATH`).
+
+### Learning Nudges
+
+To build muscle memory for the new tools, typing `ls` or `cd` prints a one-time-per-session reminder (e.g. *"try eza / z"*) and then runs the command normally. Remove the `LEARNING NUDGES` block in `.zshrc` once the habits stick.
+
 ## Custom Aliases
 
 ```bash
-# File listing
-alias la="ls -a"          # List all files including hidden
-alias lla="ls -la"        # List all files with details
+# File listing (eza)
+alias ll="eza -l --icons --git --group-directories-first"   # long list + git status
+alias la="eza -a --icons --group-directories-first"          # all files (incl. hidden)
+alias lla="eza -la --icons --git --group-directories-first"  # long list, all files
+alias lt="eza --tree --level=2 --icons --group-directories-first"        # tree view
+alias lta="eza --tree --level=2 -a --git --icons --group-directories-first"  # tree + all + git
+
+# thefuck
+alias fk=fuck   # short alias for the command corrector
 ```
 
 ## Additional Configuration
@@ -48,12 +73,13 @@ alias lla="ls -la"        # List all files with details
 - **NVM**: Node Version Manager is configured and loaded automatically
 - **BAT Theme**: Set to `gruvbox-dark` for syntax highlighting
 - **Autosuggestions**: Highlight style set to `fg=60`
+- **fzf colors**: `FZF_DEFAULT_OPTS` set to a Gruvbox Dark Hard palette
 
 ## Plugin Highlights
 
 ### Navigation Plugins
 
-- **z** - Jump to frequently used directories with `z <partial-directory-name>`
+- **zoxide** - Jump to frequently used directories with `z <partial-directory-name>` (replaces the old `z` plugin; `zi` for an interactive fzf picker)
 - **dirhistory** - Use keyboard shortcuts to navigate directory history
 
 ### Development Plugins

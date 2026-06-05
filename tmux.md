@@ -22,6 +22,13 @@
 - `|` - Split window horizontally (maintains current directory)
 - `-` - Split window vertically (maintains current directory)
 
+### Help & Menus
+
+- `?` - Open the cheatsheet popup (floating window, `q` to close)
+- `Space` - which-key menu of all actions (tmux-which-key)
+- `F` - Fuzzy menu for sessions / windows / panes / key bindings (tmux-fzf)
+- `/` - List every key binding (raw `list-keys`)
+
 ### Configuration
 
 - `r` - Reload tmux configuration
@@ -38,7 +45,9 @@
 - **Vi Mode Keys**: Enabled for copy mode
 - **Window Indexing**: Starts from 1 instead of 0
 - **Theme**: Gruvbox Dark Hard color scheme
-- **Status Bar**: Shows session name, date, and time
+- **Status Bar**: Session name + prefix/zoom/copy indicators (left); git status, current directory, weather, sun times, week/day/date, time-of-day icon + clock (right)
+- **Image Passthrough**: Enabled for `image.nvim` support
+- **History Limit**: 50,000 lines
 
 ## Plugins
 
@@ -46,11 +55,14 @@ Managed via [TPM (Tmux Plugin Manager)](https://github.com/tmux-plugins/tpm):
 
 | Plugin                        | Description                                      |
 | ----------------------------- | ------------------------------------------------ |
-| `tmux-plugins/tpm`            | Tmux Plugin Manager                              |
-| `tmux-plugins/tmux-sensible`  | Basic tmux settings everyone can agree on        |
-| `tmux-plugins/tmux-resurrect` | Persists tmux environment across system restarts |
-| `tmux-plugins/tmux-continuum` | Continuous saving of tmux environment            |
-| `tmux-plugins/tmux-yank`      | System clipboard integration                     |
+| `tmux-plugins/tpm`              | Tmux Plugin Manager                                       |
+| `tmux-plugins/tmux-sensible`    | Basic tmux settings everyone can agree on                 |
+| `tmux-plugins/tmux-resurrect`   | Persists tmux environment across system restarts          |
+| `tmux-plugins/tmux-continuum`   | Continuous saving of tmux environment                     |
+| `tmux-plugins/tmux-yank`        | System clipboard integration                              |
+| `christoomey/vim-tmux-navigator`| Seamless `Ctrl-h/j/k/l` navigation between tmux and Neovim |
+| `sainnhe/tmux-fzf`              | Fuzzy menu for sessions/windows/panes/keys (`prefix F`)   |
+| `alexwforsythe/tmux-which-key`  | which-key style popup menu of all actions (`prefix Space`)|
 
 ### Plugin Installation
 
@@ -68,6 +80,19 @@ Managed via [TPM (Tmux Plugin Manager)](https://github.com/tmux-plugins/tpm):
 - The tmux configuration uses Gruvbox Dark Hard theme colors
 - All pane splits maintain the current directory path
 - Seamless integration with Neovim via vim-tmux-navigator plugin
+
+### Status Bar Scripts
+
+The right side of the status bar is powered by helper scripts in `.config/tmux/`:
+
+| Script           | Output                                                                              |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| `gitinfo.sh`     | Branch + counts using **Powerlevel10k-style signs**: `+` staged, `!` unstaged, `?` untracked, `~` conflict, `*` stash, `⇡`/`⇣` ahead/behind |
+| `weather.sh`     | Current weather                                                                     |
+| `suntimes.sh`    | Sunrise / sunset times                                                              |
+| `timeofday.sh`   | Sun glyph by hour, real moon-phase glyph at night (Nerd Font)                       |
+
+The cheatsheet popup (`prefix ?`) reads `.config/tmux/help.txt`.
 
 ## Common Workflows
 

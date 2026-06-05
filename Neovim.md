@@ -1,6 +1,8 @@
 # Neovim
 
-Neovim configuration based on [LazyVim](https://github.com/LazyVim/LazyVim), a Neovim distribution built on [lazy.nvim](https://github.com/folke/lazy.nvim) plugin manager.
+Hand-rolled Neovim configuration (no distribution) built on the [lazy.nvim](https://github.com/folke/lazy.nvim) plugin manager. Web-first — TypeScript, JavaScript, PHP, HTML/CSS/Tailwind, JSON — plus Lua, shell, YAML/TOML/Markdown. Theme is **Gruvbox Dark Hard**, matching tmux, the shell, fzf, and bat.
+
+> Rebuilt from scratch in June 2026, replacing the previous LazyVim-based setup. The config is fully modular: one concern per file under `lua/plugins/`.
 
 ## Key Bindings
 
@@ -8,375 +10,249 @@ Neovim configuration based on [LazyVim](https://github.com/LazyVim/LazyVim), a N
 
 ### General
 
-- `<Esc>` - Clear search highlights and dismiss notifications
-- `<leader>?` - Show buffer local keymaps (which-key)
-- `<C-d>` - Scroll down and center cursor
-- `<C-u>` - Scroll up and center cursor
-- `n` - Next search result (centered)
-- `N` - Previous search result (centered)
+- `<Esc>` - Clear search highlight
+- `j` / `k` - Move by display line when wrapped
+- `<C-d>` / `<C-u>` - Half-page scroll, cursor centered
+- `n` / `N` - Next/previous search result, centered
+- `<` / `>` (visual) - Indent and keep selection
+- `<A-j>` / `<A-k>` - Move line (or selection) down/up
+- `<C-s>` - Save file (normal/insert/visual)
+- `<leader>qq` - Quit all
+- `<leader>?` - Buffer-local keymaps (which-key)
 
 ### Window Management
 
-- `<leader>-` - Split window horizontally (below)
-- `<leader>|` - Split window vertically (right)
-- `<C-h/j/k/l>` - Navigate between windows (also works with tmux)
-- `<C-w>` - Window commands prefix
+- `<leader>-` - Split below (horizontal)
+- `<leader>|` - Split right (vertical)
+- `<leader>wd` - Delete window
+- `<C-Up/Down>` - Resize height · `<C-Left/Right>` - Resize width
+- `<C-h/j/k/l>` - Navigate splits (and tmux panes, seamlessly)
 
 ### Buffer Management
 
-- `<S-h>` or `[b` - Previous buffer
-- `<S-l>` or `]b` - Next buffer
-- `<leader>bd` - Delete buffer
-- `<leader>bb` - Switch to other buffer
-- `<leader>,` - Show buffers in picker
+- `<S-Left>` / `<S-Right>` - Previous / next buffer
+- `[b` / `]b` - Previous / next buffer (bufferline)
+- `<leader>bd` - Delete buffer · `<leader>bD` - Delete buffer (snacks)
+- `` <leader>` `` - Last buffer
+- `<leader>bp` - Pin buffer · `<leader>bo` - Close other buffers
 
-### File Explorer (Snacks Explorer)
+### File Explorer & Picker (snacks.nvim)
 
-LazyVim uses `snacks.nvim` explorer for file navigation.
+`snacks.nvim` provides the explorer, picker, dashboard, notifier, and lazygit.
 
-- `<leader>e` - Toggle Explorer (root directory)
-- `<leader>E` - Toggle Explorer (current working directory)
-- `<leader>fe` - Explorer Snacks (root dir)
-- `<leader>fE` - Explorer Snacks (cwd)
-
-**Within Snacks Explorer:**
-
-- `Enter` - Open file/folder
-- `l` - Expand folder or open file
-- `h` - Collapse folder or go to parent
-- `a` - Add file
-- `A` - Add directory
-- `d` - Delete file/folder
-- `r` - Rename file/folder
-- `y` - Copy file
-- `x` - Cut file
-- `p` - Paste file
-- `R` - Refresh
-- `?` - Show help
-- `q` - Close explorer
-- `g?` - Show all keymaps
-- `.` - Toggle hidden files (dotfiles and gitignored files)
-- `/` - Search/filter files
-
-### File Search (Snacks Picker)
-
-LazyVim uses `snacks.nvim` picker (formerly used Telescope/FZF).
-
-- `<leader><space>` - Find files (root dir)
-- `<leader>ff` - Find files (root dir)
-- `<leader>fF` - Find files (current working directory)
-- `<leader>fg` - Find files (git files)
+- `<leader>e` - Toggle explorer (opens on the right, shows hidden + gitignored)
+- `<leader>ff` - Find files
+- `<leader>fg` - Grep (live)
+- `<leader>fw` - Grep word under cursor (normal/visual)
 - `<leader>fr` - Recent files
-- `<leader>/` - Grep search (root dir)
-- `<leader>sg` - Grep (root dir)
-- `<leader>sG` - Grep (cwd)
-- `<leader>sw` - Search word under cursor
-- `<leader>fb` - Find buffers
-- `<leader>fc` - Find config files
+- `<leader>fb` - Buffers
 - `<leader>:` - Command history
-- `<leader>sh` - Help pages
+
+### Search (snacks picker)
+
 - `<leader>sk` - Keymaps
-- `<leader>sR` - Resume last search
-
-**Within Picker:**
-
-- `<C-s>` - Open file in horizontal split
-- `<C-v>` - Open file in vertical split
-- `<C-t>` - Open file in new tab
-- `<C-j/k>` - Navigate results
-- `<Esc>` - Close picker
-
-### Git (GitSigns & Snacks)
-
-LazyVim integrates Git through GitSigns and Snacks Git utilities.
-
-**Hunk Navigation:**
-
-- `]h` - Next git hunk
-- `[h` - Previous git hunk
-
-**Git Actions:**
-
-- `<leader>gs` - Git status (Snacks)
-- `<leader>gb` - Git blame line (toggle)
-- `<leader>gB` - Git blame buffer (full file)
-- `<leader>gf` - Lazygit (open current file history)
-- `<leader>gl` - Lazygit log (browse commits)
-- `<leader>gL` - Lazygit log (current file)
-
-**Hunk Operations:**
-
-- `<leader>ghs` - Stage hunk
-- `<leader>ghr` - Reset hunk
-- `<leader>ghS` - Stage buffer
-- `<leader>ghu` - Undo stage hunk
-- `<leader>ghR` - Reset buffer
-- `<leader>ghp` - Preview hunk inline
-- `<leader>ghd` - Diff this (against index)
-- `ih` - Select hunk (visual/operator mode)
-
-### Code Formatting
-
-- `<leader>cf` - Format buffer (uses conform.nvim with Biome/Prettier)
-- `<leader>cF` - Format injected languages
+- `<leader>sd` - Diagnostics
+- `<leader>sh` - Help pages
+- `<leader>st` - Todo comments
+- `<leader>s"` - Registers
+- `<leader>ss` - LSP document symbols
 
 ### LSP (Language Server Protocol)
 
-LazyVim uses Mason for managing language servers.
+Servers are installed and managed by **Mason** and enabled via `nvim-lspconfig`. On first launch Mason auto-installs: `vtsls` (TS/JS), `intelephense` (PHP), `tailwindcss`, `html`, `cssls`, `emmet_language_server`, `jsonls`, `bashls`, `yamlls`, `marksman`, `lua_ls`.
 
 **Navigation:**
 
-- `gd` - Go to definition
-- `gD` - Go to declaration
+- `gd` - Go to definition (snacks picker)
+- `gr` - References (snacks picker)
 - `gI` - Go to implementation
-- `gr` - Find references (Trouble)
+- `gD` - Go to declaration
 - `gy` - Go to type definition
 - `K` - Hover documentation
-- `gK` - Signature help
 
-**Code Actions:**
+**Code actions:**
 
-- `<leader>cr` - Rename symbol (across workspace)
-- `<leader>ca` - Code action
-- `<leader>cc` - Run Codelens
-- `<leader>cC` - Refresh & Display Codelens
-- `<leader>cA` - Source action
+- `<leader>ca` - Code action (normal/visual)
+- `<leader>cr` - Rename symbol
+- `<leader>cR` - Rename file (snacks)
+- `<leader>cs` - Signature help · `<C-k>` - Signature help (insert mode)
 
 **Diagnostics:**
 
-- `[d` - Previous diagnostic
-- `]d` - Next diagnostic
-- `[e` - Previous error
-- `]e` - Next error
-- `[w` - Previous warning
-- `]w` - Next warning
-- `<leader>cd` - Line diagnostics
-- `<leader>xx` - Trouble diagnostics
-- `<leader>xX` - Buffer diagnostics
-- `<leader>xL` - Location list
-- `<leader>xQ` - Quickfix list
-
-**LSP Info:**
-
-- `<leader>cli` - LSP info
-- `<leader>cl` - LspInfo
+- `]d` / `[d` - Next / previous diagnostic
+- `<leader>cd` - Line diagnostics (float)
+- `<leader>xx` - Diagnostics list (Trouble)
+- `<leader>xX` - Buffer diagnostics (Trouble)
+- `<leader>xs` - Symbols (Trouble)
+- `<leader>xL` - Location list · `<leader>xQ` - Quickfix list
 
 ### Completion (blink.cmp)
 
-LazyVim uses [blink.cmp](https://github.com/Saghen/blink.cmp) for completions.
-
-**Within completion menu:**
-
-- `<C-p>` - Select previous item
-- `<C-n>` - Select next item
-- `<C-b>` - Scroll docs up
-- `<C-f>` - Scroll docs down
-- `<C-Space>` - Show completion
-- `<C-e>` - Cancel completion
 - `<CR>` (Enter) - Accept completion
-- `<Tab>` - Select next item and snippet expand/jump
-- `<S-Tab>` - Select previous item and snippet jump back
+- `<Tab>` / `<S-Tab>` - Select next/previous, snippet jump
+- `<C-space>` - Open menu / toggle docs
+- `<C-e>` - Cancel
+- `<C-n>` / `<C-p>` - Next / previous item
+- `<C-b>` / `<C-f>` - Scroll docs
 
-### Treesitter (Syntax & Text Objects)
-
-- `<C-Space>` - Increment selection
-- `<BS>` - Shrink selection (visual mode)
-
-### Colorizer
-
-Colorizer is enabled for CSS/Tailwind colors. Shows color previews inline and in completion menu.
-
-**Commands:**
-
-- `:ColorizerToggle` - Toggle colorizer in current buffer
-- `:ColorizerAttachToBuffer` - Attach to current buffer
-- `:ColorizerDetachFromBuffer` - Detach from current buffer
-- `:ColorizerReloadAllBuffers` - Reload in all buffers
-
-### UI & Notifications (Snacks)
-
-- `<leader>un` - Dismiss all notifications
-- `<leader>bd` - Delete buffer
-- `<leader>bo` - Delete other buffers
-
-### Sessions
-
-- `<leader>qs` - Restore session
-- `<leader>qS` - Restore last session
-- `<leader>qd` - Don't save current session
-- `<leader>ql` - Restore last session
-
-### Search & Replace
-
-- `<leader>sr` - Search and replace (grug-far)
-
-### Terminal
-
-- `<C-/>` - Toggle terminal (root dir)
-- `<C-_>` - Toggle terminal (same as above, alternate)
-- `<Esc><Esc>` - Enter normal mode in terminal
-
-### UI Toggles
-
-- `<leader>uf` - Toggle auto format (global)
-- `<leader>uF` - Toggle auto format (buffer)
-- `<leader>us` - Toggle spelling
-- `<leader>uw` - Toggle word wrap
-- `<leader>uL` - Toggle relative line numbers
-- `<leader>ul` - Toggle line numbers
-- `<leader>ud` - Toggle diagnostics
-- `<leader>uc` - Toggle conceal
-- `<leader>uT` - Toggle treesitter highlight
-- `<leader>ub` - Toggle background (light/dark)
-- `<leader>uh` - Toggle inlay hints
-
-### tmux Integration
-
-- `<C-h/j/k/l>` - Navigate between Neovim splits and tmux panes seamlessly
-
-## Plugins
-
-LazyVim comes with a curated set of plugins. Below are the key plugins and custom additions:
-
-### Core Plugins (LazyVim)
-
-| Plugin                                                                        | Description                                     |
-| ----------------------------------------------------------------------------- | ----------------------------------------------- |
-| [`LazyVim/LazyVim`](https://github.com/LazyVim/LazyVim)                       | Neovim configuration framework                  |
-| [`folke/lazy.nvim`](https://github.com/folke/lazy.nvim)                       | Plugin manager                                  |
-| [`folke/snacks.nvim`](https://github.com/folke/snacks.nvim)                   | UI utilities (explorer, picker, notifications)  |
-| [`catppuccin/nvim`](https://github.com/catppuccin/nvim)                       | Catppuccin color scheme                         |
-| [`folke/tokyonight.nvim`](https://github.com/folke/tokyonight.nvim)           | Tokyo Night color scheme                        |
-
-### UI & Interface
-
-| Plugin                                                                        | Description                                     |
-| ----------------------------------------------------------------------------- | ----------------------------------------------- |
-| [`nvim-lualine/lualine.nvim`](https://github.com/nvim-lualine/lualine.nvim)   | Statusline                                      |
-| [`akinsho/bufferline.nvim`](https://github.com/akinsho/bufferline.nvim)       | Buffer tabs                                     |
-| [`folke/which-key.nvim`](https://github.com/folke/which-key.nvim)             | Key binding helper                              |
-| [`folke/noice.nvim`](https://github.com/folke/noice.nvim)                     | UI for messages, cmdline, and popupmenu         |
-| [`echasnovski/mini.icons`](https://github.com/echasnovski/mini.icons)         | Icon provider                                   |
-
-### Editor Enhancements
-
-| Plugin                                                                        | Description                                     |
-| ----------------------------------------------------------------------------- | ----------------------------------------------- |
-| [`folke/flash.nvim`](https://github.com/folke/flash.nvim)                     | Navigate code with search labels                |
-| [`echasnovski/mini.pairs`](https://github.com/echasnovski/mini.pairs)         | Auto pairs                                      |
-| [`echasnovski/mini.ai`](https://github.com/echasnovski/mini.ai)               | Extended text objects                           |
-| [`folke/ts-comments.nvim`](https://github.com/folke/ts-comments.nvim)         | Treesitter-based commenting                     |
-
-### Git Integration
-
-| Plugin                                                                        | Description                                     |
-| ----------------------------------------------------------------------------- | ----------------------------------------------- |
-| [`lewis6991/gitsigns.nvim`](https://github.com/lewis6991/gitsigns.nvim)       | Git decorations and hunks                       |
-
-### LSP & Completion
-
-| Plugin                                                                        | Description                                     |
-| ----------------------------------------------------------------------------- | ----------------------------------------------- |
-| [`neovim/nvim-lspconfig`](https://github.com/neovim/nvim-lspconfig)           | LSP configurations                              |
-| [`williamboman/mason.nvim`](https://github.com/williamboman/mason.nvim)       | LSP/DAP/Linter installer                        |
-| [`Saghen/blink.cmp`](https://github.com/Saghen/blink.cmp)                     | Completion engine                               |
-| [`folke/lazydev.nvim`](https://github.com/folke/lazydev.nvim)                 | Lua LSP configuration                           |
+Auto-brackets, ghost text, and signature help are enabled.
 
 ### Formatting & Linting
 
-| Plugin                                                                        | Description                                     |
-| ----------------------------------------------------------------------------- | ----------------------------------------------- |
-| [`stevearc/conform.nvim`](https://github.com/stevearc/conform.nvim)           | Formatter (Prettier, Biome, etc.)               |
-| [`mfussenegger/nvim-lint`](https://github.com/mfussenegger/nvim-lint)         | Linting                                         |
+- `<leader>cf` - Format buffer (normal/visual)
+- Format on save via **conform.nvim**: Biome for JS/TS/JSON/CSS (Prettier fallback), Prettier for HTML/Markdown/YAML, Pint for PHP, stylua for Lua, shfmt for shell.
+- Linting via **nvim-lint** on save/read/InsertLeave: `biomejs` for JS/TS, `shellcheck` for shell.
+
+### Git
+
+**Hunks (gitsigns):**
+
+- `]h` / `[h` - Next / previous hunk
+- `<leader>ghs` - Stage hunk (normal/visual) · `<leader>ghr` - Reset hunk
+- `<leader>ghp` - Preview hunk
+- `<leader>ghb` - Blame line · `<leader>ghB` - Blame buffer
+- `<leader>ghd` - Diff this
+
+**Lazygit & pickers (snacks):**
+
+- `<leader>gg` - Lazygit · `<leader>gl` - Lazygit log
+- `<leader>gs` - Git status · `<leader>gb` - Git branches
+- `<leader>gf` - File history
+
+> Lazygit must be installed separately: `brew install lazygit`.
+
+### Motions & Text Objects
+
+**Flash:**
+
+- `s` - Jump · `S` - Treesitter jump · `r` - Remote (operator) · `<C-s>` - Toggle in search
+
+**Treesitter selection:**
+
+- `<C-space>` - Increment selection · `<BS>` - Shrink selection
+
+**Treesitter text objects:** `af`/`if` (function), `ac`/`ic` (class), `aa`/`ia` (parameter). Move: `]m`/`[m` (function), `]c`/`[c` (class).
+
+**Todo comments:** `]t` / `[t` - Next / previous todo.
+
+### Sessions (persistence.nvim)
+
+Session is restored per working directory — pairs with tmux-resurrect/continuum.
+
+- `<leader>qs` - Restore session
+- `<leader>ql` - Restore last session
+- `<leader>qd` - Stop saving the current session
+
+### Notifications & Misc
+
+- `<leader>n` - Notification history (snacks)
+- `:ASToggle` - Toggle auto-save
+- `:ColorizerToggle` - Toggle inline color preview
+
+### tmux Integration
+
+- `<C-h/j/k/l>` - Navigate Neovim splits and tmux panes seamlessly (`vim-tmux-navigator`, keys identical to `.tmux.conf`)
+- `<C-\>` - Navigate to previous
+
+## Plugins
+
+### UI & Theme
+
+| Plugin | Description |
+| --- | --- |
+| [`ellisonleao/gruvbox.nvim`](https://github.com/ellisonleao/gruvbox.nvim) | Gruvbox Dark Hard colorscheme |
+| [`nvim-lualine/lualine.nvim`](https://github.com/nvim-lualine/lualine.nvim) | Statusline (gruvbox theme) |
+| [`akinsho/bufferline.nvim`](https://github.com/akinsho/bufferline.nvim) | Buffer tabs |
+| [`folke/snacks.nvim`](https://github.com/folke/snacks.nvim) | Picker, explorer, dashboard, notifier, lazygit |
+| [`folke/which-key.nvim`](https://github.com/folke/which-key.nvim) | Keybinding helper (helix preset) |
+| [`folke/noice.nvim`](https://github.com/folke/noice.nvim) | Cmdline / message UI |
+| [`echasnovski/mini.icons`](https://github.com/echasnovski/mini.icons) | Icons |
+
+### Editor
+
+| Plugin | Description |
+| --- | --- |
+| [`folke/flash.nvim`](https://github.com/folke/flash.nvim) | Jump with search labels |
+| [`echasnovski/mini.ai`](https://github.com/echasnovski/mini.ai) | Extended text objects |
+| [`echasnovski/mini.pairs`](https://github.com/echasnovski/mini.pairs) | Auto pairs |
+| [`folke/ts-comments.nvim`](https://github.com/folke/ts-comments.nvim) | Treesitter commenting |
+| [`folke/todo-comments.nvim`](https://github.com/folke/todo-comments.nvim) | Highlight TODO comments |
+| [`NvChad/nvim-colorizer.lua`](https://github.com/NvChad/nvim-colorizer.lua) | Inline color preview (CSS/Tailwind) |
 
 ### Treesitter
 
-| Plugin                                                                        | Description                                     |
-| ----------------------------------------------------------------------------- | ----------------------------------------------- |
-| [`nvim-treesitter/nvim-treesitter`](https://github.com/nvim-treesitter/nvim-treesitter) | Syntax highlighting and parsing      |
+| Plugin | Description |
+| --- | --- |
+| [`nvim-treesitter/nvim-treesitter`](https://github.com/nvim-treesitter/nvim-treesitter) | Syntax highlighting & indent (master branch) |
 | [`nvim-treesitter/nvim-treesitter-textobjects`](https://github.com/nvim-treesitter/nvim-treesitter-textobjects) | Treesitter text objects |
-| [`windwp/nvim-ts-autotag`](https://github.com/windwp/nvim-ts-autotag)         | Auto close/rename HTML tags                     |
+| [`windwp/nvim-ts-autotag`](https://github.com/windwp/nvim-ts-autotag) | Auto close/rename tags (HTML/TSX/PHP) |
 
-### Utilities
+### LSP, Completion, Format/Lint
 
-| Plugin                                                                        | Description                                     |
-| ----------------------------------------------------------------------------- | ----------------------------------------------- |
-| [`folke/trouble.nvim`](https://github.com/folke/trouble.nvim)                 | Diagnostics list                                |
-| [`folke/todo-comments.nvim`](https://github.com/folke/todo-comments.nvim)     | Highlight TODO comments                         |
-| [`folke/persistence.nvim`](https://github.com/folke/persistence.nvim)         | Session management                              |
-| [`MagicDuck/grug-far.nvim`](https://github.com/MagicDuck/grug-far.nvim)       | Search and replace                              |
+| Plugin | Description |
+| --- | --- |
+| [`mason-org/mason.nvim`](https://github.com/mason-org/mason.nvim) | LSP/tool installer |
+| [`mason-org/mason-lspconfig.nvim`](https://github.com/mason-org/mason-lspconfig.nvim) | Bridge Mason ↔ lspconfig |
+| [`neovim/nvim-lspconfig`](https://github.com/neovim/nvim-lspconfig) | LSP server configs |
+| [`WhoIsSethDaniel/mason-tool-installer.nvim`](https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim) | Auto-install formatters/linters |
+| [`saghen/blink.cmp`](https://github.com/saghen/blink.cmp) | Completion engine |
+| [`stevearc/conform.nvim`](https://github.com/stevearc/conform.nvim) | Formatter (Biome/Prettier/Pint/stylua/shfmt) |
+| [`mfussenegger/nvim-lint`](https://github.com/mfussenegger/nvim-lint) | Linting (biomejs/shellcheck) |
 
-### Custom Plugins
+### Git, Diagnostics, Navigation
 
-| Plugin                                                                        | Description                                     |
-| ----------------------------------------------------------------------------- | ----------------------------------------------- |
-| [`okuuva/auto-save.nvim`](https://github.com/okuuva/auto-save.nvim)           | Automatic file saving                           |
-| [`NvChad/nvim-colorizer.lua`](https://github.com/NvChad/nvim-colorizer.lua)   | Color highlighter                               |
-| [`roobert/tailwindcss-colorizer-cmp.nvim`](https://github.com/roobert/tailwindcss-colorizer-cmp.nvim) | Tailwind colors in completion |
-| [`anthropics/claude-code.nvim`](https://github.com/anthropics/claude-code.nvim) | Claude Code integration                       |
+| Plugin | Description |
+| --- | --- |
+| [`lewis6991/gitsigns.nvim`](https://github.com/lewis6991/gitsigns.nvim) | Git hunks & blame |
+| [`folke/trouble.nvim`](https://github.com/folke/trouble.nvim) | Diagnostics / quickfix list |
+| [`folke/persistence.nvim`](https://github.com/folke/persistence.nvim) | Session persistence |
+| [`okuuva/auto-save.nvim`](https://github.com/okuuva/auto-save.nvim) | Auto-save on InsertLeave/TextChanged |
+| [`christoomey/vim-tmux-navigator`](https://github.com/christoomey/vim-tmux-navigator) | Seamless tmux pane navigation |
 
 ## Features
 
-- **Base Configuration**: Built on LazyVim with sensible defaults
-- **Theme**: Tokyo Night and Catppuccin color schemes with toggle for light/dark mode
-- **Line Numbers**: Relative line numbers with absolute number on current line
-- **Indentation**: 2 spaces, tabs converted to spaces
-- **Clipboard**: System clipboard integration (`unnamedplus`)
-- **Undo**: Persistent undo across sessions
-- **Auto-save**: Files automatically saved on `InsertLeave` and `TextChanged` events
-- **Statusline**: Lualine showing file info, git status, LSP status, and diagnostics
-- **File Explorer**: Snacks Explorer with git status indicators and gitignore support
-- **Fuzzy Finder**: Snacks Picker for fast file and content searching
-- **Git Integration**: GitSigns for inline git indicators, Lazygit integration for advanced Git operations
-- **LSP**: Mason-managed language servers with auto-configuration
-- **Completion**: Blink.cmp for fast, intelligent completions
-- **Formatting**: Conform.nvim with Biome/Prettier support
-- **Linting**: nvim-lint with automatic linting on save
-- **Treesitter**: Advanced syntax highlighting and text objects
-- **Notifications**: Beautiful notifications via Snacks
-- **Session Management**: Automatic session persistence
-- **Color Previews**: Inline color highlighting for CSS/Tailwind colors
-- **Code Actions**: Quick fixes and refactoring via LSP
-- **Diagnostics**: Trouble for organized diagnostic views
+- **No distribution** — handpicked plugins, modular `lua/plugins/*.lua`, each file one concern
+- **Theme**: Gruvbox Dark Hard, consistent with tmux/shell/fzf/bat
+- **Line numbers**: relative + absolute on current line
+- **Indentation**: 2 spaces, tabs expanded
+- **Clipboard**: system clipboard (`unnamedplus`)
+- **Undo**: persistent across sessions (`undofile`)
+- **Search**: `:grep` uses ripgrep
+- **Auto-save** on `InsertLeave` / `TextChanged`
+- **LSP**: Mason-managed servers, attached keymaps, inline diagnostics with signs
+- **Completion**: blink.cmp with snippets, ghost text, auto-brackets
+- **Format on save**: Biome-first, Prettier fallback
+- **Sessions**: per-cwd restore, pairs with tmux-continuum
+- **Seamless tmux navigation** via `Ctrl-h/j/k/l`
 
 ## Configuration Files
 
-Your custom Neovim configuration is structured as follows:
-
 ```
 ~/.config/nvim/
-├── init.lua                      # Entry point
-├── lua/
-│   ├── config/
-│   │   ├── lazy.lua             # Lazy.nvim setup
-│   │   ├── options.lua          # Vim options (Biome over Prettier)
-│   │   ├── keymaps.lua          # Custom keymaps
-│   │   └── autocmds.lua         # Auto commands
-│   └── plugins/
-│       ├── autosave.lua         # Auto-save configuration
-│       ├── colorizer.lua        # Color highlighter config
-│       └── snacks.lua           # Snacks config (explorer/picker settings)
-└── lazy-lock.json               # Plugin lockfile
+├── init.lua                  # Entry point → require("config.lazy")
+├── stylua.toml               # Lua formatting (2 spaces, 120 cols)
+├── lua/config/
+│   ├── lazy.lua              # Bootstrap lazy.nvim + setup
+│   ├── options.lua           # Vim options
+│   ├── keymaps.lua           # Global keymaps
+│   └── autocmds.lua          # Autocommands (yank highlight, trim ws, …)
+└── lua/plugins/
+    ├── theme.lua             # gruvbox + lualine + bufferline
+    ├── ui.lua                # snacks, which-key, noice, icons
+    ├── editor.lua            # flash, mini.ai/pairs, todo/ts-comments, colorizer
+    ├── treesitter.lua        # treesitter + textobjects + autotag
+    ├── completion.lua        # blink.cmp + snippets
+    ├── lsp.lua               # mason + lspconfig + servers
+    ├── formatting.lua        # conform + nvim-lint + tool installer
+    ├── git.lua               # gitsigns + lazygit (snacks)
+    ├── diagnostics.lua       # trouble
+    └── navigation.lua        # vim-tmux-navigator + persistence + auto-save
 ```
 
-## Custom Configuration Highlights
+## First Launch
 
-### Snacks Explorer
-
-Configured to show **all files including gitignored files**:
-- `hidden: true` - Shows dotfiles
-- `ignored: true` - Shows gitignored files (node_modules, build artifacts, etc.)
-
-### Auto-save
-
-Automatically saves files on:
-- Leaving insert mode (`InsertLeave`)
-- Text changes (`TextChanged`)
-
-### Colorizer
-
-Configured with:
-- Background color display mode
-- Tailwind color support in completion menu
-- Disabled for color names (only hex/rgb)
-
+1. Open `nvim` — lazy.nvim installs plugins automatically.
+2. Watch `:Lazy` (plugins) and `:Mason` (LSP servers / formatters / linters) until installs finish.
+3. Treesitter parsers auto-install on first open of each filetype, or run `:TSUpdate`.
+4. Install lazygit for `<leader>gg`: `brew install lazygit`.
+5. Run `:checkhealth` to confirm dependencies. Restart once after the first install settles.
